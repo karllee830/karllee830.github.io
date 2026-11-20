@@ -10,7 +10,12 @@ interface Props {
    * (RevealText), so the first word fades in with the rest of the sentence.
    */
   revealStart?: number;
-  /** Text right before and after the word, to keep the Han–Latin gap that inline blocks lose. */
+  /**
+   * Text right before and after the word, to keep the Han–Latin gap that
+   * inline blocks lose. The gap after the word is drawn inside the box; for
+   * the one before it the box gets `is-spaced`, and the page draws that gap
+   * ahead of the line break, so a wrapped line does not start indented.
+   */
   before?: string;
   after?: string;
 }
@@ -82,14 +87,14 @@ export default function ScrambleText({ words, interval = 2800, revealStart, befo
     };
   }, [words, interval]);
 
-  // The gaps sit inside the box, so its width eases along with the word.
+  // The gap after the word sits inside the box, so its width eases along with the word.
   const gaps = (word: string): CSSProperties => ({
-    paddingInlineStart: autospaceBetween(before.at(-1), word[0]) ? AUTOSPACE : undefined,
     paddingInlineEnd: autospaceBetween(word.at(-1), after[0]) ? AUTOSPACE : undefined,
   });
+  const spaced = autospaceBetween(before.at(-1), words[current]?.[0]);
 
   return (
-    <span className="scramble" style={width ? { width } : undefined}>
+    <span className={spaced ? 'scramble is-spaced' : 'scramble'} style={width ? { width } : undefined}>
       <span className="sr-only">{words.join(' / ')}</span>
       {words.map((word, i) => (
         <span

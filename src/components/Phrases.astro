@@ -1,6 +1,9 @@
 ---
 // Chinese text with a <wbr> between phrases (see src/lib/phrases.mjs), for
-// headings and titles set with `word-break: keep-all`.
+// headings and titles set with `word-break: keep-all`. A <wbr> stops
+// text-autospace, so where Han meets Latin the gap is put back with an empty
+// span before the break, which stays at the end of the line when it wraps.
+import { autospaceBetween } from '../lib/cjk.mjs';
 import { phrases } from '../lib/phrases.mjs';
 
 interface Props {
@@ -10,4 +13,16 @@ interface Props {
 const parts = phrases(Astro.props.text);
 ---
 
-{parts.map((part, i) => (i > 0 ? <><wbr />{part}</> : part))}
+{
+  parts.map((part, i) =>
+    i > 0 ? (
+      <>
+        {autospaceBetween(parts[i - 1].at(-1), part[0]) && <span class="autospace" />}
+        <wbr />
+        {part}
+      </>
+    ) : (
+      part
+    ),
+  )
+}

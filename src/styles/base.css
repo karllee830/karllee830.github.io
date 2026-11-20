@@ -283,14 +283,18 @@ figcaption {
   pointer-events: none;
 }
 
+/*
+ * The Han–Latin gap before a <wbr>, where text-autospace adds none
+ * (src/components/Phrases.astro, src/components/RevealText.astro,
+ * src/lib/markdown/heading-phrases.mjs).
+ */
+.autospace {
+  margin-inline-end: 0.125em;
+}
+
 /* Per-character reveal for headings */
 .reveal-word {
   white-space: nowrap;
-}
-
-/* Inline blocks stop text-autospace, so the Han–Latin gap is added here. */
-.reveal-word.is-spaced {
-  margin-inline-start: 0.125em;
 }
 
 .reveal-char {

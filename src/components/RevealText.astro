@@ -1,6 +1,8 @@
 ---
 // Splits text into characters that fade in one after another.
 // Words stay unbreakable; Chinese wraps between phrases (see src/lib/phrases.mjs).
+// Inline blocks stop text-autospace, so where Han meets Latin the gap is an
+// empty span before the break, which stays at the end of the line when it wraps.
 import { phrases } from '../lib/phrases.mjs';
 import { autospaceBetween } from '../lib/cjk.mjs';
 
@@ -33,13 +35,13 @@ const words = tokens.map((token) => {
       ' '
     ) : (
       <>
-        {w > 0 && words[w - 1] !== null && <wbr />}
-        <span
-          class:list={[
-            'reveal-word',
-            { 'is-spaced': autospaceBetween(words[w - 1]?.at(-1)?.ch, word[0]?.ch) },
-          ]}
-        >
+        {w > 0 && words[w - 1] !== null && (
+          <>
+            {autospaceBetween(words[w - 1]?.at(-1)?.ch, word[0]?.ch) && <span class="autospace" />}
+            <wbr />
+          </>
+        )}
+        <span class="reveal-word">
           {word.map(({ ch, i }) => (
             <span class="reveal-char" style={`--i:${i}`}>
               {ch}
