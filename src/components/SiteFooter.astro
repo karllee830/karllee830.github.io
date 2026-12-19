@@ -14,6 +14,13 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
 
+/** Friends' links carry this site's hostname so their analytics can see where visitors came from. */
+const withSource = (href: string) => {
+  const url = new URL(href);
+  url.searchParams.set('utm_source', Astro.site?.hostname ?? site.name);
+  return url.href;
+};
+
 // The site's own pages, then friends' sites (which open as external links).
 const columns = [
   {
@@ -25,7 +32,11 @@ const columns = [
     ],
     external: false,
   },
-  { title: t('footer.friends'), links: site.friends, external: true },
+  {
+    title: t('footer.friends'),
+    links: site.friends.map((f) => ({ ...f, href: withSource(f.href) })),
+    external: true,
+  },
 ];
 ---
 
