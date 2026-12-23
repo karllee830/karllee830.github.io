@@ -56,11 +56,11 @@ export const site = {
   meta: {
     zh: {
       title: 'Karl Coding',
-      description: 'Karl 的个人网站：写过的文章、做过的小东西和常去的链接。',
+      description: 'Karl 的个人网站：文章、项目和联系方式。',
     },
     en: {
       title: 'Karl Coding',
-      description: "Karl's website: writing, things I've made, and links.",
+      description: "Karl's website: writing, projects, and ways to reach me.",
     },
   },
 
@@ -69,19 +69,19 @@ export const site = {
       // The greeting is English on both locales.
       hello: "Hello, I'm Karl :)",
       prefix: '写代码，也做些',
-      words: ['AI', '小工具', 'MCP', '网页', '小软件', '开源'],
+      words: ['AI', '小工具', 'MCP', '网页', '小软件', '开源项目'],
       suffix: '。',
       // One line each, shown with a block marker in front.
-      bio: ['不定期搓一些小而快，并且带一点点乐趣的东西。', '这里放我写的文章、做过的东西和常去的链接。'],
+      bio: ['想到什么就搓点什么，偏爱趁手、有点意思的小玩意。', '文章、项目和联系我的方式，都放在这儿了。'],
     },
     en: {
       hello: "Hello, I'm Karl :)",
       prefix: 'I write code and make ',
-      words: ['AI', 'small tools', 'MCP', 'websites', 'little apps', 'open source'],
+      words: ['AI', 'small tools', 'MCP', 'websites', 'little apps', 'open-source projects'],
       suffix: '.',
       bio: [
-        'Every now and then I hack together small, quick things with a little fun in them.',
-        "Here you'll find my writing, things I've made, and links I keep going back to.",
+        'I build whatever comes to mind — mostly handy little things with a bit of fun in them.',
+        'My writing, projects, and ways to reach me all live here.',
       ],
     },
   },
@@ -121,7 +121,7 @@ export const site = {
     {
       name: { zh: 'OpenHane羽见', en: 'OpenHane' },
       description: {
-        zh: '自托管的语音、视频和屏幕共享，不用注册账号，各平台都有客户端。',
+        zh: '自托管的语音、视频和屏幕共享工具，不用注册账号，各平台都有客户端。',
         en: 'Self-hosted voice, video and screen sharing. No accounts, clients for every platform.',
       },
       icon: 'headphones',

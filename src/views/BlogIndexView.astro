@@ -33,7 +33,7 @@ const outline = [...years.keys()].map((year) => ({ id: `year-${year}`, text: Str
 >
   <header class="page-header" data-page-opening>
     <h1><RevealText text={t('blog.title')} /></h1>
-    <p class="count"><span class="mono">{posts.length}</span>{gap}{t('blog.count')}</p>
+    <p class="count"><span class="mono">{posts.length}</span>{gap}{t(posts.length === 1 ? 'blog.countOne' : 'blog.count')}</p>
   </header>
 
   {

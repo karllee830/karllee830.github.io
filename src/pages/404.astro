@@ -16,7 +16,7 @@ const en = useTranslations('en');
       <p>{zh('notFound.body')}</p>
       <p lang="en">{en('notFound.title')}. {en('notFound.body')}</p>
     </div>
-    <a class="home sq sq-line" href={localePath('zh', '/')}>{zh('notFound.home')}</a>
+    <a class="home sq sq-line" href={localePath('zh', '/')}><span>{zh('notFound.home')} · <span lang="en">{en('notFound.home')}</span></span></a>
   </section>
 </BaseLayout>
 
