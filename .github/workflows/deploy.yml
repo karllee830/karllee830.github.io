@@ -52,15 +52,6 @@ jobs:
         with:
           path: dist
 
-      # Same build, served in mainland China (and to everyone else) by EdgeOne Makers.
-      - name: Deploy to EdgeOne Makers
-        run: |
-          if [ -z "$EDGEONE_API_TOKEN" ]; then echo "EDGEONE_API_TOKEN not set; skipping."; exit 0; fi
-          cp makers/middleware.js dist/
-          npx --yes edgeone@1.7.2 makers deploy dist -n leekarl-homepage -t "$EDGEONE_API_TOKEN" --skip-ai-gateway-sync
-        env:
-          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
-
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -71,3 +62,46 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Same build, served in mainland China (and to everyone else) by EdgeOne Makers.
+  # A separate job, so a failure here doesn't hold back GitHub Pages.
+  deploy-edgeone:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Download the build
+        uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}
+
+      - name: Unpack the build
+        run: |
+          mkdir dist
+          tar -xf "$RUNNER_TEMP/artifact.tar" -C dist
+          cp makers/middleware.js dist/
+
+      # The EdgeOne API answers 522 now and then, which the CLI doesn't retry by itself.
+      - name: Deploy to EdgeOne Makers
+        run: |
+          if [ -z "$EDGEONE_API_TOKEN" ]; then echo "EDGEONE_API_TOKEN not set; skipping."; exit 0; fi
+          for delay in 15 30 60 120 0; do
+            if npx --yes edgeone@1.7.2 makers deploy dist -n leekarl-homepage -t "$EDGEONE_API_TOKEN" --skip-ai-gateway-sync; then exit 0; fi
+            if [ "$delay" -gt 0 ]; then
+              echo "::warning::EdgeOne deployment failed; retrying in ${delay}s."
+              sleep "$delay"
+            fi
+          done
+          echo "::error::EdgeOne deployment failed after 5 attempts."
+          exit 1
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
